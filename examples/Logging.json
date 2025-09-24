@@ -1,0 +1,110 @@
+[
+    {
+        "id": "ea373f56a2b2b1e5",
+        "type": "template",
+        "z": "a7afb5698c074010",
+        "name": "",
+        "field": "log",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "{\n    \"logLevel\": \"INFO\",\n    \"topic\": \"testTopic\",\n    \"method\": \"testMethod\",\n    \"message\": \"Example with a [payload={{payload}}]\"\n}",
+        "output": "json",
+        "x": 480,
+        "y": 620,
+        "wires": [
+            [
+                "e15be63934dfab5a"
+            ]
+        ]
+    },
+    {
+        "id": "c84199e9ac5ceab5",
+        "type": "function",
+        "z": "a7afb5698c074010",
+        "name": "function 82",
+        "func": "msg.log = {\n    \"logLevel\":\"INFO\",\n    \"topic\":\"testTopic\",\n    \"method\": \"testMethod\",\n    \"message\": \"Example with a [payload=\" + JSON.stringify(msg.payload) + \"]\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 660,
+        "wires": [
+            [
+                "e15be63934dfab5a"
+            ]
+        ]
+    },
+    {
+        "id": "9f22c9acb98f8cff",
+        "type": "change",
+        "z": "a7afb5698c074010",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "log",
+                "pt": "msg",
+                "to": "{\"logLevel\":\"INFO\",\"topic\": \"testTopic\", \"method\":\"testMethod\",\"message\":\"\"}",
+                "tot": "json"
+            },
+            {
+                "t": "set",
+                "p": "log.message",
+                "pt": "msg",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 500,
+        "y": 700,
+        "wires": [
+            [
+                "e15be63934dfab5a"
+            ]
+        ]
+    },
+    {
+        "id": "e15be63934dfab5a",
+        "type": "flogger-3ops",
+        "z": "a7afb5698c074010",
+        "name": "",
+        "logfile": "application.log",
+        "inputchoice": "3ops",
+        "input3ops": "3ops",
+        "inputobject": "payload",
+        "inputobjectType": "msg",
+        "inputmoustache": "Recieved payload {{payload}} and topic {{topic}}",
+        "loglevel": "INFO",
+        "logconfig": "00e35f281d8db783",
+        "sendpane": "",
+        "x": 690,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "00e35f281d8db783",
+        "type": "config-log-3ops",
+        "logname": "Main log",
+        "logdir": "/app/logs/",
+        "stamp": "local",
+        "stampFormat": "yyyy-MM-DD HH:mm:ss,SSS",
+        "logstyle": "3ops",
+        "logrotate": true,
+        "logcompress": false,
+        "logrotatecount": "5",
+        "logsize": "2048",
+        "logtopic": false,
+        "logsource": true
+    }
+]
